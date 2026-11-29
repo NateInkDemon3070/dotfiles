@@ -81,6 +81,7 @@
         "exec": "/home/jpablo/.config/waybar/scripts/battery.sh side",
         "interval": 1,
         "return-type": "json",
+        "justify": "center",
         "tooltip": true
     }
 }

@@ -1,39 +1,390 @@
-/* =====================================================================
-   ANULACIÓN TOTAL DE BORDES REDONDEADOS PARA ZEN BROWSER
-   ===================================================================== */
+/* ============================================================
+   userChrome.css — Firefox 160 / LibreWolf
+   Catppuccin Mocha + cero esquinas redondeadas
+   ============================================================ */
 
-/* 1. RESET DE VARIABLES NUCLEARES (Firefox + Zen) */
-:root,
-:root[zen-theme="true"],
-#main-window,
-page,
-window {
-  /* Variables nativas */
-  --border-radius-small: 0px !important;
-  --border-radius-medium: 0px !important;
-  --border-radius-large: 0px !important;
-  --border-radius-circle: 0px !important;
-  --tab-border-radius: 0px !important;
-  --toolbarbutton-border-radius: 0px !important;
-  --toolbarbutton-border-radius-dynamic: 0px !important;
-  --urlbar-border-radius: 0px !important;
-  --urlbar-icon-border-radius: 0px !important;
-  --arrowpanel-border-radius: 0px !important;
-  --panel-border-radius: 0px !important;
-  --button-border-radius: 0px !important;
-  --arrowpanel-menuitem-border-radius: 0px !important;
-  --subviewbutton-border-radius: 0px !important;
+@import url("userVariables.css");
 
-  /* Variables exclusivas de Zen Browser */
-  --zen-border-radius: 0px !important;
-  --zen-element-separation: 0px !important;
-  --zen-namespace-border-radius: 0px !important;
-  --zen-toolbar-height-rounded: 0px !important;
-  --uc-border-radius: 0px !important;
-  --uc-radius: 0px !important;
+/* ------------------------------------------------------------
+   1. TOKENS (sin @layer: ganan al CSS del UA)
+   ------------------------------------------------------------ */
+
+:root {
+  /* --- Radio: todo a 0 --- */
+  --window-border-radius: 0 !important;
+  --border-radius-xsmall: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+  --border-radius-circle: 0 !important;
+  --button-border-radius: 0 !important;
+  --card-border-radius: 0 !important;
+  --card-border-radius-compact: 0 !important;
+  --card-cover-image-border-radius: 0 !important;
+  --dialog-border-radius: 0 !important;
+  --input-border-radius: 0 !important;
+  --input-search-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --panel-menuitem-border-radius: 0 !important;
+  --popup-border-radius: 0 !important;
+  --tab-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --urlbar-border-radius: 0 !important;
+  --urlbarview-border-radius: 0 !important;
+
+  /* --- Puente para lightweight themes antiguos --- */
+  --lwt-accent-color: var(--ctp-crust) !important;
+  --lwt-accent-color-inactive: var(--ctp-mantle) !important;
+  --lwt-text-color: var(--ctp-text) !important;
+  --lwt-tab-line-color: var(--ctp-mauve) !important;
+  --lwt-toolbar-field-highlight: var(--ctp-surface0) !important;
+  --lwt-toolbar-field-highlight-text: var(--ctp-text) !important;
+
+  /* --- Acentos --- */
+  --color-accent-primary: var(--ctp-mauve) !important;
+  --color-accent-primary-hover: var(--ctp-pink) !important;
+  --color-accent-primary-active: var(--ctp-red) !important;
+  --color-accent-primary-selected: var(--ctp-mauve) !important;
+  --color-accent-attention: var(--ctp-green) !important;
+  --focus-outline-color: var(--ctp-mauve) !important;
+  --link-color: var(--ctp-mauve) !important;
+  --link-color-hover: var(--ctp-pink) !important;
+  --link-color-active: var(--ctp-red) !important;
+  --link-color-visited: var(--ctp-blue) !important;
+
+  /* --- Chrome / toolbox --- */
+  --toolbox-background-color: var(--ctp-crust) !important;
+  --toolbox-background-color-inactive: var(--ctp-mantle) !important;
+  --toolbox-text-color: var(--ctp-text) !important;
+  --toolbox-text-color-inactive: var(--ctp-subtext1) !important;
+  --toolbox-text-color-current: var(--ctp-text) !important;
+  --toolbar-background-color: var(--ctp-mantle) !important;
+  --toolbar-text-color: var(--ctp-text) !important;
+  --chrome-content-separator-color: var(--ctp-surface0) !important;
+  --content-area-shadow: none !important;
+  --tabs-navbar-separator-color: var(--ctp-surface1) !important;
+  --tabs-navbar-separator-style: solid !important;
+
+  /* --- Barra de direcciones / campo --- */
+  --toolbar-field-background-color: var(--ctp-base) !important;
+  --toolbar-field-background-color-focus: var(--ctp-surface0) !important;
+  --toolbar-field-text-color: var(--ctp-text) !important;
+  --toolbar-field-text-color-focus: var(--ctp-rosewater) !important;
+  --toolbar-field-border-color: var(--ctp-surface1) !important;
+  --toolbar-field-border-color-focus: var(--ctp-mauve) !important;
+  --urlbar-background-color: var(--ctp-base) !important;
+  --urlbar-background-color-focus: var(--ctp-surface0) !important;
+  --urlbar-box-background-color: var(--ctp-surface0) !important;
+  --urlbar-box-background-color-hover: var(--ctp-surface1) !important;
+  --urlbar-box-background-color-active: var(--ctp-surface2) !important;
+  --urlbar-box-text-color: var(--ctp-text) !important;
+  --urlbarview-background-color-hover: var(--ctp-surface0) !important;
+  --urlbarview-background-color-selected: var(--ctp-surface1) !important;
+  --urlbarview-separator-color: var(--ctp-surface1) !important;
+  --urlbarview-text-color-secondary: var(--ctp-subtext1) !important;
+  --urlbarview-text-color-selected: var(--ctp-text) !important;
+
+  /* --- Botones de toolbar --- */
+  --toolbarbutton-background-color: transparent !important;
+  --toolbarbutton-background-color-hover: var(--ctp-surface0) !important;
+  --toolbarbutton-background-color-active: var(--ctp-surface1) !important;
+  --toolbarbutton-icon-fill: var(--ctp-subtext1) !important;
+  --toolbarbutton-icon-fill-hover: var(--ctp-rosewater) !important;
+  --toolbarbutton-icon-fill-active: var(--ctp-mauve) !important;
+  --toolbarbutton-icon-fill-attention: var(--ctp-pink) !important;
+  --toolbarbutton-icon-fill-attention-text: var(--ctp-crust) !important;
+  --toolbarbutton-outline-color: transparent !important;
+  --toolbarbutton-outline-color-hover: var(--ctp-surface1) !important;
+  --toolbarbutton-outline-color-active: var(--ctp-mauve) !important;
+  --toolbarbutton-badge-background-color: var(--ctp-red) !important;
+
+  /* --- Pestañas --- */
+  --tab-background-color: var(--ctp-mantle) !important;
+  --tab-background-color-hover: var(--ctp-surface0) !important;
+  --tab-background-color-selected: var(--ctp-base) !important;
+  --tab-border-color: var(--ctp-surface1) !important;
+  --tab-border-color-hover: var(--ctp-surface2) !important;
+  --tab-border-color-selected: var(--ctp-mauve) !important;
+  --tab-box-shadow-selected: none !important;
+  --tab-text-color: var(--ctp-subtext1) !important;
+  --tab-text-color-hover: var(--ctp-text) !important;
+  --tab-text-color-selected: var(--ctp-text) !important;
+  --tab-attention-dot-color: var(--ctp-mauve) !important;
+
+  /* --- Paneles, menús, popups, tooltips --- */
+  --panel-background-color: var(--ctp-base) !important;
+  --panel-text-color: var(--ctp-text) !important;
+  --panel-border-color: var(--ctp-surface1) !important;
+  --panel-separator-color: var(--ctp-surface0) !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0 !important;
+  --popup-background-color: var(--ctp-base) !important;
+  --popup-border-color: var(--ctp-surface1) !important;
+  --popup-box-shadow: none !important;
+  --tooltip-background-color: var(--ctp-surface0) !important;
+  --card-background-color: var(--ctp-mantle) !important;
+  --card-border-color: var(--ctp-surface1) !important;
+  --card-box-shadow: none !important;
+  --dialog-background-color: var(--ctp-base) !important;
+  --dialog-border-color: var(--ctp-surface1) !important;
+  --dialog-box-shadow: none !important;
+  --background-color-box: var(--ctp-mantle) !important;
+  --text-color: var(--ctp-text) !important;
+  --text-color-deemphasized: var(--ctp-subtext1) !important;
+  --text-color-disabled: var(--ctp-overlay0) !important;
+  --icon-color: var(--ctp-subtext1) !important;
+
+  /* --- Sidebar --- */
+  --sidebar-background-color: var(--ctp-mantle) !important;
+  --sidebar-text-color: var(--ctp-text) !important;
+  --sidebar-border-color: var(--ctp-surface1) !important;
+
+  /* --- Botones/entradas genéricos --- */
+  --button-background-color: var(--ctp-surface0) !important;
+  --button-background-color-hover: var(--ctp-surface1) !important;
+  --button-background-color-active: var(--ctp-surface2) !important;
+  --button-text-color: var(--ctp-text) !important;
+  --button-border-color: var(--ctp-surface1) !important;
+  --input-background-color: var(--ctp-base) !important;
+  --input-text-color: var(--ctp-text) !important;
+  --input-border-color: var(--ctp-surface2) !important;
 }
 
-/* 2. SELECTORES ESPECÍFICOS DE LA INTERFAZ DE ZEN */
+/* Nova Themes (pref presente en 160) */
+@media -moz-pref("browser.nova.enabled") {
+  :root {
+    --color-accent-primary: var(--ctp-mauve) !important;
+    --color-accent-primary-hover: var(--ctp-pink) !important;
+    --color-accent-primary-active: var(--ctp-red) !important;
+    --color-accent-attention: var(--ctp-green) !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   2. SELECTORES DIRECTOS (respaldo)
+   ------------------------------------------------------------ */
+
+#navigator-toolbox {
+  background-color: var(--ctp-crust) !important;
+  color: var(--ctp-text) !important;
+  border-bottom: 1px solid var(--ctp-surface0) !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox > toolbar,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#titlebar {
+  background-color: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabs,
+.tabbrowser-tab,
+.tabbrowser-tab .tab-stack {
+  --tab-border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.tab-background {
+  background-color: var(--ctp-mantle) !important;
+  outline: 1px solid var(--ctp-surface1) !important;
+  outline-color: var(--ctp-surface1) !important;
+  outline-offset: -1px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background-color: var(--ctp-surface0) !important;
+  outline-color: var(--ctp-surface2) !important;
+}
+
+.tabbrowser-tab[selected] > .tab-stack > .tab-background,
+.tabbrowser-tab[multiselected] > .tab-stack > .tab-background {
+  background-color: var(--ctp-base) !important;
+  outline-color: var(--ctp-mauve) !important;
+  box-shadow: none !important;
+}
+
+.tab-label,
+.tab-icon-image,
+.tab-icon-overlay {
+  color: var(--ctp-text) !important;
+}
+
+#tabs-newtab-button,
+#vertical-tabs-newtab-button,
+#alltabs-button,
+#new-tab-button,
+toolbarbutton {
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+#urlbar,
+.urlbar-input-container,
+#urlbar-background,
+.urlbarView,
+.urlbarView-background {
+  background-color: var(--ctp-base) !important;
+  color: var(--ctp-text) !important;
+  border: 1px solid var(--ctp-surface1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#urlbar-input,
+.urlbar-input {
+  background-color: transparent !important;
+  color: var(--ctp-text) !important;
+  caret-color: var(--ctp-mauve) !important;
+}
+
+menupopup,
+panel,
+tooltip,
+#appMenu-popup,
+.cui-widget-panel,
+.cui-widget-panelview,
+.panel-viewcontainer {
+  background-color: var(--ctp-base) !important;
+  color: var(--ctp-text) !important;
+  border: 1px solid var(--ctp-surface1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+menuitem,
+menucheckitem,
+menuradioitem,
+.panel-menuitem {
+  color: var(--ctp-text) !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+menuitem:hover,
+menucheckitem:hover,
+menuradioitem:hover,
+.panel-menuitem:hover {
+  background-color: var(--ctp-surface0) !important;
+  color: var(--ctp-rosewater) !important;
+}
+
+menuseparator {
+  border-color: var(--ctp-surface1) !important;
+}
+
+#sidebar-box,
+#sidebar-container,
+#sidebar,
+#sidebar-main,
+#sidebar-header,
+#sidebar-panel-header,
+#sidebar-switcher-target {
+  background-color: var(--ctp-mantle) !important;
+  color: var(--ctp-text) !important;
+  border-color: var(--ctp-surface1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sidebar-splitter,
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  background-color: var(--ctp-surface0) !important;
+  border-color: var(--ctp-surface1) !important;
+}
+
+/* Diálogos que viven en el chrome */
+window#commonDialog,
+#commonDialog,
+dialog,
+.dialogBox,
+#tab-modal-dialog {
+  background-color: var(--ctp-base) !important;
+  color: var(--ctp-text) !important;
+  border: 1px solid var(--ctp-surface1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Barrido final: ningún elemento del chrome tiene esquinas */
+#navigator-toolbox *,
+#main-popupset *,
+menupopup *,
+panel *,
+tooltip *,
+#sidebar-box *,
+#sidebar-container *,
+dialog *,
+#commonDialog * {
+  border-radius: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   3. ZEN BROWSER — tokens propios + retrocompatibilidad
+   ------------------------------------------------------------ */
+:root {
+  --zen-border-radius-1: 0 !important;
+  --zen-border-radius-2: 0 !important;
+  --zen-border-radius-4: 0 !important;
+  --zen-border-radius-5: 0 !important;
+  --zen-border-radius-6: 0 !important;
+  --zen-border-radius-8: 0 !important;
+  --zen-border-radius-10: 0 !important;
+  --zen-border-radius-12: 0 !important;
+  --zen-border-radius-14: 0 !important;
+  --zen-border-radius-15: 0 !important;
+  --zen-border-radius-16: 0 !important;
+  --zen-border-radius-18: 0 !important;
+  --zen-border-radius-20: 0 !important;
+  --zen-border-radius-22: 0 !important;
+  --zen-border-radius-24: 0 !important;
+  --zen-border-radius-30: 0 !important;
+  --zen-border-radius-round: 0 !important;
+  --zen-border-radius: 0 !important;
+  --zen-element-separation: 0 !important;
+  --zen-namespace-border-radius: 0 !important;
+  --zen-toolbar-height-rounded: 0 !important;
+  --uc-border-radius: 0 !important;
+  --uc-radius: 0 !important;
+  --toolbarbutton-border-radius-dynamic: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+  --arrowpanel-menuitem-border-radius: 0 !important;
+  --subviewbutton-border-radius: 0 !important;
+}
+
+#zen-tabbox-wrapper,
+#zen-appcontent-navbar-container,
+#zen-appcontent-navbar-wrapper,
+#zen-appcontent-wrapper,
+#zen-main-app-wrapper,
+#zen-tabs-wrapper,
+#zen-essentials,
+#zen-workspaces-button,
+#zen-sidebar-splitter,
+#zen-sidebar-top-buttons,
+#zen-sidebar-foot-buttons,
+#zen-library-footer,
+#zen-sidebar-web-panels,
+#zen-sidebar-icons-wrapper,
+#zen-current-workspace-indicator,
+#zen-search-container,
+#zen-search-box {
+  background-color: var(--ctp-mantle) !important;
+  color: var(--ctp-text) !important;
+  border-color: var(--ctp-surface1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Zen también recorta con clip-path: se anula para esquinas cuadradas */
 #tabbrowser-tabpanels,
 #tabbrowser-tabpanels .browserSidebarContainer,
 #tabbrowser-tabpanels browser[type="content"],
@@ -57,22 +408,20 @@ window {
 .browserContainer,
 #appcontent,
 #browser,
-#navigator-toolbox {
-  border-radius: 0px !important;
-  /* Zen usa clip-path para forzar recortes redondos cuando falla el border-radius, esto lo desactiva */
-  clip-path: none !important; 
+#navigator-toolbox,
+#zen-tabbox-wrapper,
+#zen-appcontent-navbar-wrapper,
+#zen-tabs-wrapper {
+  clip-path: none !important;
 }
 
-/* 3. REGLA UNIVERSAL (Para atrapar cualquier submenú o elemento rebelde) */
-*,
-*::before,
-*::after {
-  border-radius: 0px !important;
+#zen-tabbox-wrapper *,
+#zen-appcontent-navbar-wrapper *,
+#zen-tabs-wrapper * {
+  border-radius: 0 !important;
 }
 
-/* =====================================================================
-   FUENTE UI: Iosevka Nerd Font
-   ===================================================================== */
+/* Fuente UI (preferencia conservada) */
 #main-window,
 window,
 #navigator-toolbox,

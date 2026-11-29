@@ -1,42 +1,200 @@
-/* =====================================================================
-   userContent.css — ZEN BROWSER (Bordes cuadrados para páginas internas)
-   Objetivo: Eliminar curvas en about:config, preferencias y nueva pestaña.
-   ===================================================================== */
+/* ============================================================
+   userContent.css — páginas about:* y diálogos in-content
+   Catppuccin Mocha + cero esquinas redondeadas
+   ============================================================ */
 
-/* 1. RESET DE VARIABLES NUCLEARES (Firefox + Zen) */
+@import url("userVariables.css");
+
+@-moz-document url-prefix("about:") {
+  :root {
+    color-scheme: dark !important;
+
+    --background-color-canvas: var(--ctp-base) !important;
+    --background-color-box: var(--ctp-mantle) !important;
+    --text-color: var(--ctp-text) !important;
+    --text-color-deemphasized: var(--ctp-subtext1) !important;
+    --text-color-disabled: var(--ctp-overlay0) !important;
+    --text-color-error: var(--ctp-red) !important;
+
+    --button-background-color: var(--ctp-surface0) !important;
+    --button-background-color-hover: var(--ctp-surface1) !important;
+    --button-background-color-active: var(--ctp-surface2) !important;
+    --button-text-color: var(--ctp-text) !important;
+    --button-border-color: var(--ctp-surface1) !important;
+
+    --input-background-color: var(--ctp-base) !important;
+    --input-text-color: var(--ctp-text) !important;
+    --input-border-color: var(--ctp-surface2) !important;
+
+    --card-background-color: var(--ctp-mantle) !important;
+    --card-border-color: var(--ctp-surface1) !important;
+    --card-box-shadow: none !important;
+    --popup-background-color: var(--ctp-base) !important;
+    --popup-border-color: var(--ctp-surface1) !important;
+    --dialog-background-color: var(--ctp-base) !important;
+    --dialog-border-color: var(--ctp-surface1) !important;
+    --panel-background-color: var(--ctp-base) !important;
+    --panel-text-color: var(--ctp-text) !important;
+
+    --link-color: var(--ctp-mauve) !important;
+    --link-color-hover: var(--ctp-pink) !important;
+    --link-color-active: var(--ctp-red) !important;
+    --link-color-visited: var(--ctp-blue) !important;
+    --focus-outline-color: var(--ctp-mauve) !important;
+    --accent-color: var(--ctp-mauve) !important;
+
+    /* Firefox Home / about:newtab */
+    --newtab-background-color: var(--ctp-base) !important;
+    --newtab-background-color-secondary: var(--ctp-mantle) !important;
+    --newtab-text-primary-color: var(--ctp-text) !important;
+    --newtab-background-card: var(--ctp-mantle) !important;
+
+    /* Radio */
+    --border-radius-xsmall: 0 !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --border-radius-xlarge: 0 !important;
+    --border-radius-circle: 0 !important;
+    --button-border-radius: 0 !important;
+    --input-border-radius: 0 !important;
+    --input-search-border-radius: 0 !important;
+    --card-border-radius: 0 !important;
+    --dialog-border-radius: 0 !important;
+    --panel-border-radius: 0 !important;
+    --popup-border-radius: 0 !important;
+  }
+
+  html,
+  body {
+    background-color: var(--ctp-base) !important;
+    color: var(--ctp-text) !important;
+    color-scheme: dark !important;
+  }
+
+  #preferences-root,
+  #preferences-body,
+  #preferences-stack,
+  #categories,
+  .main-content,
+  .pane-container,
+  #mainPrefPane,
+  #addons-page,
+  #config-declaration {
+    background-color: var(--ctp-base) !important;
+    color: var(--ctp-text) !important;
+    border-color: var(--ctp-surface1) !important;
+  }
+
+  #categories {
+    background-color: var(--ctp-mantle) !important;
+    border-right: 1px solid var(--ctp-surface1) !important;
+  }
+
+  .card,
+  .group,
+  .panel,
+  .section,
+  .setting,
+  .box,
+  [class*="card"] {
+    background-color: var(--ctp-mantle) !important;
+    color: var(--ctp-text) !important;
+    border: 1px solid var(--ctp-surface1) !important;
+    box-shadow: none !important;
+  }
+
+  input,
+  textarea,
+  select,
+  #searchInput,
+  .searchInput {
+    background-color: var(--ctp-base) !important;
+    color: var(--ctp-text) !important;
+    border: 1px solid var(--ctp-surface2) !important;
+    caret-color: var(--ctp-mauve) !important;
+  }
+
+  button,
+  .button,
+  input[type="button"],
+  input[type="submit"] {
+    background-color: var(--ctp-surface0) !important;
+    color: var(--ctp-text) !important;
+    border: 1px solid var(--ctp-surface1) !important;
+    appearance: auto !important;
+  }
+
+  button:hover,
+  .button:hover {
+    background-color: var(--ctp-surface1) !important;
+    color: var(--ctp-rosewater) !important;
+  }
+
+  a,
+  :link {
+    color: var(--ctp-mauve) !important;
+  }
+
+  a:hover,
+  :link:hover {
+    color: var(--ctp-pink) !important;
+  }
+
+  :visited {
+    color: var(--ctp-blue) !important;
+  }
+
+  ::placeholder {
+    color: var(--ctp-overlay1) !important;
+    opacity: 1 !important;
+  }
+
+  ::-moz-placeholder {
+    color: var(--ctp-overlay1) !important;
+    opacity: 1 !important;
+  }
+
+  hr,
+  menuseparator,
+  table,
+  th,
+  td {
+    border-color: var(--ctp-surface1) !important;
+  }
+
+  dialog,
+  .dialog,
+  .modal {
+    background-color: var(--ctp-base) !important;
+    color: var(--ctp-text) !important;
+    border: 1px solid var(--ctp-surface1) !important;
+    box-shadow: none !important;
+  }
+
+  /* Cero redondez literal en estas páginas */
+  * {
+    border-radius: 0 !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   ZEN — radio 0 también en páginas de contenido
+   ------------------------------------------------------------ */
 :root,
 :root[zen-theme="true"],
 page,
 window {
-  /* Variables nativas del motor */
-  --border-radius-small: 0px !important;
-  --border-radius-medium: 0px !important;
-  --border-radius-large: 0px !important;
-  --border-radius-circle: 0px !important;
-  --tab-border-radius: 0px !important;
-  --toolbarbutton-border-radius: 0px !important;
-  --toolbarbutton-border-radius-dynamic: 0px !important;
-  --urlbar-border-radius: 0px !important;
-  --urlbar-icon-border-radius: 0px !important;
-  --arrowpanel-border-radius: 0px !important;
-  --panel-border-radius: 0px !important;
-  --button-border-radius: 0px !important;
-  --arrowpanel-menuitem-border-radius: 0px !important;
-  --subviewbutton-border-radius: 0px !important;
-
-  /* Variables exclusivas de Zen Browser */
-  --zen-border-radius: 0px !important;
-  --zen-element-separation: 0px !important;
-  --zen-namespace-border-radius: 0px !important;
-  --zen-toolbar-height-rounded: 0px !important;
-  --uc-border-radius: 0px !important;
-  --uc-radius: 0px !important;
+  --zen-border-radius: 0 !important;
+  --zen-element-separation: 0 !important;
+  --zen-namespace-border-radius: 0 !important;
+  --zen-toolbar-height-rounded: 0 !important;
+  --uc-border-radius: 0 !important;
+  --uc-radius: 0 !important;
 }
 
-/* 2. REGLA UNIVERSAL INTERNA 
-   (Aplica a cajas de texto, barras de búsqueda, tarjetas y botones internos) */
 *,
 *::before,
 *::after {
-  border-radius: 0px !important;
+  border-radius: 0 !important;
 }

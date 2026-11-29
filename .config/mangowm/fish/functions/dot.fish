@@ -5,14 +5,18 @@ function dot --description "Sincroniza configs vivas al repo dotfiles, commitea 
     end
     set -l cfg /home/jpablo/.config
 
+    # Nombres antiguos que ya no se sincronizan:
+    # equibop -> vesktop, pear-desktop -> limusic
+    set -l skipped equibop pear-desktop
+
     # Apps con perfil enorme o con datos sensibles: nunca se copia el perfil
     # completo, solo las subcarpetas que el repo ya trackea.
-    set -l partial equibop pear-desktop zen
+    set -l partial vesktop limusic zen
 
     if test (count $argv) -eq 0
         echo 'Uso: (el mensaje es opcional)'
         echo '  dot <config> [mensaje]                sincroniza ~/.config/<config>'
-        echo '  dot wallpapers|sddm|limine [mensaje]  partes del sistema'
+        echo '  dot wallpapers|sddm|limine [mensaje]  partes del sistema (sddm: config + tema)'
         echo '  dot all [mensaje]                    TODO'
         echo 'Ej: dot waybar "nuevo estilo"   |   dot all'
         return 1
@@ -30,6 +34,9 @@ function dot --description "Sincroniza configs vivas al repo dotfiles, commitea 
     if test $what = all; or test $what = --all
         for d in $repo/.config/mangowm/*
             set -l n (basename $d)
+            if contains -- $n $skipped
+                continue
+            end
             if not contains -- $n $partial
                 set -a fulls $n
             end
@@ -45,6 +52,10 @@ function dot --description "Sincroniza configs vivas al repo dotfiles, commitea 
             case limine limine.conf
                 set -a specials limine
             case '*'
+                if contains -- $what $skipped
+                    echo "  aviso: $what ya no se sincroniza (se omite)"
+                    return 1
+                end
                 if contains -- $what $partial
                     set -a apps $what
                 else
@@ -141,6 +152,31 @@ function dot --description "Sincroniza configs vivas al repo dotfiles, commitea 
         rm -rf $repo/$dest
         cp -a $src $repo/$dest
         set -a add $dest
+    end
+
+    # tema de SDDM: ademas de /etc/sddm.conf.d se guarda el tema en uso
+    if contains -- sddm $specials
+        set -l theme (sed -n 's/^[[:space:]]*Current=//p' /etc/sddm.conf.d/*.conf /etc/sddm.conf 2>/dev/null | string trim | tail -n1)
+        if test -z "$theme"
+            echo '  aviso: no pude determinar el tema de SDDM (se omite)'
+        else
+            set -l themesrc
+            for base in /usr/share/sddm/themes /usr/local/share/sddm/themes $HOME/.local/share/sddm/themes
+                if test -d $base/$theme
+                    set themesrc $base/$theme
+                    break
+                end
+            end
+            if test -z "$themesrc"
+                echo "  aviso: no existe el tema de SDDM '$theme' (se omite)"
+            else
+                set -l themedest sddm-themes/$theme
+                mkdir -p $repo/(dirname $themedest)
+                rm -rf $repo/$themedest
+                cp -a $themesrc $repo/$themedest
+                set -a add $themedest
+            end
+        end
     end
 
     # commit + push
