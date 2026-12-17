@@ -1,0 +1,59 @@
+# Matuwall config (ajustado al setup de jpablo)
+# Docs: https://naurissteins.com/matuwall/docs/configuration
+
+[general]
+# Misma carpeta que usaban tus scripts anteriores
+directory = "~/Wallpapers"
+recursive = false
+backend = "awww"
+
+[backend.awww]
+# Misma transición que ya usabas con awww
+args = ["--transition-type", "center", "--transition-step", "120", "--transition-duration", "1", "--transition-fps", "30"]
+
+[window]
+# Carrusel centrado, ligero
+position = "center"
+preview = false
+close_on_focus_loss = false
+close_on_apply = true
+
+# Look oscuro/transparente (acorde a tus rofi)
+background = "#0f111480"
+margin = 18
+edge_margin = 24
+radius = 0
+
+[input]
+mouse = true
+
+[animation]
+navigation_ms = 120
+zoom_percent = 6
+
+[grid]
+columns = 5
+visible_rows = 1
+carousel = true
+edge = "auto"
+sort = "name"
+spacing = 14
+radius = 0
+border_width = 1
+shadow_width = 8
+ring_width = 2
+
+[thumbnail]
+width = 260
+height = 150
+
+[colors]
+tile = "#00000000"
+border = "#ffffff22"
+shadow = "#00000066"
+ring = "#ffffffcc"
+spinner = "#ffffffcc"
+
+[hooks]
+# Reusa tu lógica: cache wal, sddm, matugen, recarga gtk/kitty
+on_apply = ["/home/jpablo/.config/mango/scripts/wallpaper-hook.sh {path}"]
