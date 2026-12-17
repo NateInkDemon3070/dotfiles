@@ -42,11 +42,11 @@
     "type": "file",
     "width": 28,
     "color": {
-      "1-2": "#9bd0d0",
-      "3-4": "#b6cbca",
-      "5-6": "#f7b89c",
-      "7-8": "#2f6464",
-      "9-13": "#805039"
+      "1-2": "#ffafd7",
+      "3-4": "#ffafd7",
+      "5-6": "#8ddb42",
+      "7-8": "#b40081",
+      "9-13": "#396a00"
     },
     "padding": {
       "top": 0,
@@ -56,9 +56,9 @@
   },
   "display": {
     "color": {
-      "keys": "#9bd0d0",
-      "title": "#e1e3e2",
-      "separator": "#8a9292"
+      "keys": "#ffafd7",
+      "title": "#f4dce5",
+      "separator": "#a58995"
     },
     "bar": {
       "border": {
