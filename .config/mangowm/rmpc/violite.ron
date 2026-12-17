@@ -14,12 +14,12 @@
     scrollbar: None,
     song_table_album_separator: None,
 
-    preview_label_style: (fg: "#ffcf9e"),
-    preview_metadata_group_style: (fg: "#ffcf9e", modifiers: "Bold"),
-    highlighted_item_style: (fg: "#99e2ff", modifiers: "Bold"),
-    current_item_style: (fg: "#003544", bg: "#99e2ff"),
-    borders_style: (fg: "#99e2ff"),
-    highlight_border_style: (fg: "#99e2ff"),
+    preview_label_style: (fg: "#ffffff"),
+    preview_metadata_group_style: (fg: "#ffffff", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#ffffff", modifiers: "Bold"),
+    current_item_style: (fg: "#333117", bg: "#ffffff"),
+    borders_style: (fg: "#ffffff"),
+    highlight_border_style: (fg: "#ffffff"),
 
     symbols: (
         song: "",
@@ -33,24 +33,24 @@
     ),
 
     level_styles: (
-        info: (fg: "#99e2ff", bg: "#0e1417"),
-        warn: (fg: "#ffcf9e", bg: "#0e1417"),
-        error: (fg: "#ffb4ab", bg: "#0e1417"),
-        debug: (fg: "#ffcf9e", bg: "#0e1417"),
-        trace: (fg: "#a1cde0", bg: "#0e1417"),
+        info: (fg: "#ffffff", bg: "#141311"),
+        warn: (fg: "#ffffff", bg: "#141311"),
+        error: (fg: "#ffb4ab", bg: "#141311"),
+        debug: (fg: "#ffffff", bg: "#141311"),
+        trace: (fg: "#cbc7b5", bg: "#141311"),
     ),
 
     progress_bar: (
         symbols: ["", "█", "", "█", ""],
-        track_style: (fg: "#3d494e"),
-        elapsed_style: (fg: "#99e2ff"),
-        thumb_style: (fg: "#99e2ff", bg: "#0e1417"),
+        track_style: (fg: "#49473d"),
+        elapsed_style: (fg: "#ffffff"),
+        thumb_style: (fg: "#ffffff", bg: "#141311"),
         use_track_when_empty: false,
     ),
 
     tab_bar: (
-        active_style: (fg: "#003544", bg: "#99e2ff", modifiers: "Bold"),
-        inactive_style: (fg: "#dee3e7"),
+        active_style: (fg: "#333117", bg: "#ffffff", modifiers: "Bold"),
+        inactive_style: (fg: "#e6e2dd"),
         separator: " | ",
     ),
 
@@ -64,7 +64,7 @@
         bar_width: 2,
         bar_spacing: 1,
         orientation: Bottom,
-        bar_color: Single("#99e2ff"),
+        bar_color: Single("#ffffff"),
     ),
 
     browser_song_format: [
@@ -187,7 +187,7 @@
                                 pane: Pane(Empty()),
                                 borders: "RIGHT | TOP | BOTTOM",
                                 border_symbols: Inherited(parent: Thick, bottom_right: "┫"),
-                                border_style: (fg: "#99e2ff", modifiers: "Bold"),
+                                border_style: (fg: "#ffffff", modifiers: "Bold"),
                             ),
                         ]
                     )
@@ -233,9 +233,9 @@
 
         "album": Pane(Property(
             content: [
-                (kind: Text("󰀥 "), style: (fg: "#ffcf9e", modifiers: "Bold")),
-                (kind: Property(Song(Album)), style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    default: (kind: Text("Álbum desconocido"), style: (fg: "#ffcf9e", modifiers: "Bold"))),
+                (kind: Text("󰀥 "), style: (fg: "#ffffff", modifiers: "Bold")),
+                (kind: Property(Song(Album)), style: (fg: "#ffffff", modifiers: "Bold"),
+                    default: (kind: Text("Álbum desconocido"), style: (fg: "#ffffff", modifiers: "Bold"))),
             ], align: Left, scroll_speed: 1
         )),
 
@@ -246,29 +246,29 @@
                         playing_label: "󰐊 ", 
                         paused_label: "󰏤 ", 
                         stopped_label: "󰓛 ", 
-                        playing_style: (fg: "#99e2ff", modifiers: "Bold"),
-                        paused_style: (fg: "#ffcf9e", modifiers: "Bold"),
-                        stopped_style: (fg: "#ffcf9e", modifiers: "Bold")
+                        playing_style: (fg: "#ffffff", modifiers: "Bold"),
+                        paused_style: (fg: "#ffffff", modifiers: "Bold"),
+                        stopped_style: (fg: "#ffffff", modifiers: "Bold")
                     )))
                 ),
-                (kind: Text(" "), style: (fg: "#ffcf9e", modifiers: "Bold")),
-                (kind: Property(Status(Elapsed)), style: (fg: "#ffcf9e", modifiers: "Bold")),
-                (kind: Text(" / "), style: (fg: "#ffcf9e", modifiers: "Bold")),
-                (kind: Property(Status(Duration)), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text(" "), style: (fg: "#ffffff", modifiers: "Bold")),
+                (kind: Property(Status(Elapsed)), style: (fg: "#ffffff", modifiers: "Bold")),
+                (kind: Text(" / "), style: (fg: "#ffffff", modifiers: "Bold")),
+                (kind: Property(Status(Duration)), style: (fg: "#ffffff", modifiers: "Bold")),
             ], align: Left,
         )),
 
         "artist": Pane(Property(
             content: [
-                (kind: Property(Song(Artist)), style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    default: (kind: Text("Artista desconocido"), style: (fg: "#ffcf9e", modifiers: "Bold"))),
+                (kind: Property(Song(Artist)), style: (fg: "#ffffff", modifiers: "Bold"),
+                    default: (kind: Text("Artista desconocido"), style: (fg: "#ffffff", modifiers: "Bold"))),
             ], align: Center, scroll_speed: 1
         )),
 
         "title": Pane(Property(
             content: [
-                (kind: Property(Song(Title)), style: (fg: "#99e2ff", modifiers: "Bold"),
-                    default: (kind: Property(Song(Filename)), style: (fg: "#99e2ff", modifiers: "Bold"))),
+                (kind: Property(Song(Title)), style: (fg: "#ffffff", modifiers: "Bold"),
+                    default: (kind: Property(Song(Filename)), style: (fg: "#ffffff", modifiers: "Bold"))),
             ], align: Center, scroll_speed: 1
         )),
 
@@ -287,7 +287,7 @@
                     size: "3",
                     pane: Pane(Property(
                         content: [
-                            (kind: Property(Status(Volume)), style: (fg: "#99e2ff"))
+                            (kind: Property(Status(Volume)), style: (fg: "#ffffff"))
                         ], align: Right
                     ))
                 ),
@@ -295,7 +295,7 @@
                     size: "1",
                     pane: Pane(Property(
                         content: [
-                            (kind: Text("%"), style: (fg: "#99e2ff"))
+                            (kind: Text("%"), style: (fg: "#ffffff"))
                         ]
                     ))
                 ),
@@ -304,39 +304,39 @@
 
         "states": Pane(Property(
             content: [
-                (kind: Text("| "), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text("| "), style: (fg: "#ffffff", modifiers: "Bold")),
                 (kind: Property(Status(SingleV2(
                     on_label: "󰑘",
                     off_label: "󰑘",
                     oneshot_label: "󰑘",
-                    on_style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    off_style: (fg: "#99e2ff", modifiers: "Bold"),
+                    on_style: (fg: "#ffffff", modifiers: "Bold"),
+                    off_style: (fg: "#ffffff", modifiers: "Bold"),
                     oneshot_style: (fg: "#ffb4ab", modifiers: "Bold"),
                 )))),
-                (kind: Text(" | "), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text(" | "), style: (fg: "#ffffff", modifiers: "Bold")),
                 (kind: Property(Status(RepeatV2(
                     on_label: "󰑖",
                     off_label: "󰑖",
-                    on_style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    off_style: (fg: "#99e2ff", modifiers: "Bold"),
+                    on_style: (fg: "#ffffff", modifiers: "Bold"),
+                    off_style: (fg: "#ffffff", modifiers: "Bold"),
                 )))),
-                (kind: Text(" | "), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text(" | "), style: (fg: "#ffffff", modifiers: "Bold")),
                 (kind: Property(Status(RandomV2(
                     on_label: "󰒝",
                     off_label: "󰒝",
-                    on_style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    off_style: (fg: "#99e2ff", modifiers: "Bold"),
+                    on_style: (fg: "#ffffff", modifiers: "Bold"),
+                    off_style: (fg: "#ffffff", modifiers: "Bold"),
                 )))),
-                (kind: Text(" | "), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text(" | "), style: (fg: "#ffffff", modifiers: "Bold")),
                 (kind: Property(Status(ConsumeV2(
                     on_label: "󰮯",
                     off_label: "󰮯",
                     oneshot_label: "󰮯",
-                    on_style: (fg: "#ffcf9e", modifiers: "Bold"),
-                    off_style: (fg: "#99e2ff", modifiers: "Bold"),
+                    on_style: (fg: "#ffffff", modifiers: "Bold"),
+                    off_style: (fg: "#ffffff", modifiers: "Bold"),
                     oneshot_style: (fg: "#ffb4ab", modifiers: "Bold"),
                 )))),
-                (kind: Text(" |"), style: (fg: "#ffcf9e", modifiers: "Bold")),
+                (kind: Text(" |"), style: (fg: "#ffffff", modifiers: "Bold")),
             ], align: Right
         )),
 
@@ -361,8 +361,8 @@
         "input_mode": Pane(Property(
             content: [
                 (kind: Transform(Replace(content: (kind: Property(Status(InputMode()))), replacements: [
-                    (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "#003544", bg: "#99e2ff"))),
-                    (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "#0e1417", bg: "#ffcf9e"))),
+                    (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "#333117", bg: "#ffffff"))),
+                    (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "#141311", bg: "#ffffff"))),
                 ])))
             ], align: Center
         )),

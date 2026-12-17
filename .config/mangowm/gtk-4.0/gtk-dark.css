@@ -1,0 +1,99 @@
+/* Quadra launcher theme: all black, no square borders, rounded corners */
+@define-color window_bg_color #000000;
+@define-color window_fg_color #f0f0f0;
+@define-color view_bg_color #000000;
+@define-color view_fg_color #f0f0f0;
+@define-color headerbar_bg_color #000000;
+@define-color headerbar_fg_color #f0f0f0;
+@define-color headerbar_border_color #000000;
+@define-color headerbar_backdrop_color #000000;
+@define-color card_bg_color #0a0a0a;
+@define-color card_fg_color #f0f0f0;
+@define-color popover_bg_color #0a0a0a;
+@define-color popover_fg_color #f0f0f0;
+@define-color dialog_bg_color #000000;
+@define-color dialog_fg_color #f0f0f0;
+@define-color sidebar_bg_color #000000;
+@define-color sidebar_fg_color #f0f0f0;
+@define-color sidebar_backdrop_color #000000;
+@define-color accent_bg_color #ffffff;
+@define-color accent_fg_color #000000;
+@define-color accent_color #ffffff;
+@define-color shade_color rgba(0,0,0,0.6);
+@define-color scrollbar_outline_color rgba(0,0,0,0);
+
+window, .background { background-color: #000000; color: #f0f0f0; }
+window.csd, window.csd.maximized, window.solid-csd { box-shadow: none; border: none; outline: none; }
+
+* { border-radius: 10px; }
+
+headerbar, headerbar:backdrop {
+  background: #000000;
+  background-color: #000000;
+  border: none;
+  box-shadow: none;
+  border-bottom: none;
+}
+headerbar windowcontrols button {
+  border-radius: 8px;
+  min-width: 24px;
+  min-height: 24px;
+}
+headerbar windowcontrols button:hover { background-color: #1a1a1a; }
+
+.card, .boxed-list, list, row, .navigation-sidebar row, .sidebar-row {
+  border: none;
+  box-shadow: none;
+  background-color: #0a0a0a;
+  border-radius: 12px;
+}
+list.boxed-list > row { border-bottom: none; }
+
+button {
+  border-radius: 10px;
+  border: 1px solid #1a1a1a;
+  background-image: none;
+  background-color: #0f0f0f;
+  box-shadow: none;
+}
+button:hover { background-color: #1a1a1a; border-color: #2a2a2a; }
+button.suggested-action { background-color: #ffffff; color: #000000; border-color: #ffffff; }
+button.flat { border: none; background: transparent; }
+button.flat:hover { background-color: #1a1a1a; }
+
+entry, spinbutton, searchentry {
+  border-radius: 10px;
+  border: 1px solid #1a1a1a;
+  background-color: #0a0a0a;
+  box-shadow: none;
+}
+entry:focus-within, spinbutton:focus-within { border-color: #555555; box-shadow: none; outline: none; }
+
+popover > contents, popover > arrow {
+  background-color: #0a0a0a;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  border-radius: 12px;
+}
+popover modelbutton { border-radius: 8px; }
+
+scrolledwindow, viewport, .view { background-color: transparent; }
+separator { background-color: #141414; min-height: 1px; min-width: 1px; }
+scrollbar slider { background-color: #2a2a2a; border-radius: 999px; min-width: 6px; min-height: 6px; border: none; }
+scrollbar slider:hover { background-color: #4a4a4a; }
+
+.frame, frame, frame > border { border: none; border-radius: 10px; }
+notebook, notebook > header { border: none; box-shadow: none; background-color: #000000; }
+
+switch { border-radius: 999px; border: none; background-color: #222222; }
+switch slider { border-radius: 999px; border: none; box-shadow: none; }
+switch:checked { background-color: #ffffff; }
+
+checkbutton check, radiobutton radio { border-radius: 6px; border: 1px solid #333333; background-color: #0a0a0a; box-shadow: none; }
+radiobutton radio { border-radius: 999px; }
+checkbutton check:checked, radiobutton radio:checked { background-color: #ffffff; color: #000000; border-color: #ffffff; }
+
+tooltip { background-color: #111111; color: #f0f0f0; border: none; border-radius: 8px; }
+tooltip * { background-color: transparent; }
+
+.avatar { border-radius: 999px; border: none; }
