@@ -1,0 +1,9 @@
+@import "/home/jpablo/.cache/wal/colors-rofi-dark.rasi"
+
+* {
+    background-alt: rgba(255, 255, 255, 0.08);
+    selected:       @selected-normal-background;
+    active:         @active-background;
+    urgent:         @urgent-background;
+    foreground:     #FFFFFF;
+}

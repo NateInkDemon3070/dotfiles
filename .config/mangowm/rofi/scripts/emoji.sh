@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-THEME="/home/jpablo/.config/rofi.jpablo/themes/style-2.rasi"
+THEME="/home/jpablo/.config/rofi/themes/style-2.rasi"
 
 # Toggle: si rofi ya está abierto, cerrarlo
 if pgrep -x rofi >/dev/null; then

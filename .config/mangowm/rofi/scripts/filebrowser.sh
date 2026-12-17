@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-THEME="/home/jpablo/.config/rofi.jpablo/themes/style-2.rasi"
+THEME="/home/jpablo/.config/rofi/themes/style-2.rasi"
 start_dir="${1:-$HOME}"
 dir=$(realpath -m -- "$start_dir")
 

@@ -146,7 +146,7 @@ element selected.normal,
 element selected.urgent,
 element selected.active {
     background-color:            @selected;
-    text-color:                  @background;
+    text-color:                  #FFFFFF;
 }
 element-icon {
     background-color:            transparent;
