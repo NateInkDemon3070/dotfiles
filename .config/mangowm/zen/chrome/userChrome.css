@@ -1,0 +1,49 @@
+/* Zen Browser: remove rounded corners from the UI.
+ *
+ * Install:
+ * 1. Open your profile folder (about:support > "Open Profile Folder")
+ * 2. Put this file in the "chrome" folder (create it if needed)
+ * 3. In about:config set toolkit.legacyUserProfileCustomizations.stylesheets = true
+ * 4. Restart Zen
+ */
+
+:root,
+#main-window,
+menupopup,
+panel,
+dialog {
+  /* Zen */
+  --zen-border-radius: 0 !important;
+  --zen-native-inner-radius: 0 !important;
+  --zen-webview-border-radius: 0 !important;
+  --zen-squircle-value: 1 !important;
+
+  /* tabs / toolbar / buttons */
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --tab-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --button-border-radius: 0 !important;
+
+  /* panels / menus / urlbar */
+  --panel-border-radius: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+  --arrowpanel-menuitem-border-radius: 0 !important;
+  --urlbar-icon-border-radius: 0 !important;
+}
+
+/* catch anything that doesn't follow the variables */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  corner-shape: unset !important;
+}
+
+/* web view container (Zen rounds this one separately) */
+#tabbrowser-tabpanels .browserSidebarContainer,
+.browserSidebarContainer,
+.browserContainer {
+  border-radius: 0 !important;
+  corner-shape: unset !important;
+}

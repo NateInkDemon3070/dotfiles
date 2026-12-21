@@ -1,0 +1,42 @@
+/* Zen/Firefox internal pages: remove rounded corners.
+ * Affects about:preferences, about:addons, about:config, about:newtab, etc.
+ *
+ * Put this in the same "chrome" folder as userChrome.css.
+ */
+
+@-moz-document regexp("chrome://(?!devtools).*"),
+               regexp("about:(?!blank)(?!devtools-toolbox).*") {
+  :root {
+    --zen-border-radius: 0 !important;
+    --zen-native-inner-radius: 0 !important;
+
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+
+    --button-border-radius: 0 !important;
+    --in-content-button-border-radius: 0 !important;
+    --arrowpanel-menuitem-border-radius: 0 !important;
+    --panel-border-radius: 0 !important;
+    --arrowpanel-border-radius: 0 !important;
+    --toolbarbutton-border-radius: 0 !important;
+    --toolbar-field-border-radius: 0 !important;
+    --tab-border-radius: 0 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+    corner-shape: unset !important;
+  }
+}
+
+/* new tab / home / private browsing */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+}

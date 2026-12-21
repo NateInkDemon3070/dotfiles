@@ -1,26 +1,26 @@
 # : Manager [[[
 
 [mgr]
-cwd = { fg = "#e4e2e3" }
+cwd = { fg = "#e0e2e9" }
 
 # Find
-find_keyword  = { fg = "#bfc6dc", bold = true, italic = true, underline = true }
-find_position = { fg = "#bfc6dc", bold = true, italic = true }
+find_keyword  = { fg = "#fdbb42", bold = true, italic = true, underline = true }
+find_position = { fg = "#fdbb42", bold = true, italic = true }
 
 # Marker
-marker_copied   = { fg = "#c2c6d6", bg = "#c2c6d6" }
-marker_cut      = { fg = "#c4c6d0", bg = "#c4c6d0" }
+marker_copied   = { fg = "#9bcbff", bg = "#9bcbff" }
+marker_cut      = { fg = "#aec9e9", bg = "#aec9e9" }
 marker_marked   = { fg = "#ffb4ab", bg = "#ffb4ab" }
-marker_selected = { fg = "#bfc6dc", bg = "#bfc6dc" }
+marker_selected = { fg = "#fdbb42", bg = "#fdbb42" }
 
 # Count
-count_copied   = { fg = "#2b303c", bg = "#c2c6d6" }
-count_cut      = { fg = "#2e3038", bg = "#c4c6d0" }
-count_selected = { fg = "#293041", bg = "#bfc6dc" }
+count_copied   = { fg = "#003256", bg = "#9bcbff" }
+count_cut      = { fg = "#16324c", bg = "#aec9e9" }
+count_selected = { fg = "#432c00", bg = "#fdbb42" }
 
 # Border
 border_symbol = "│"
-border_style  = { fg = "#929092" }
+border_style  = { fg = "#8a919c" }
 
 # : ]]]
 
@@ -36,8 +36,8 @@ padding = { open = "", close = "" }
 # : Tabs [[[
 
 [tabs]
-active    = { fg = "#c2c6d6", bold = true, bg = "#131315" }
-inactive  = { fg = "#c8c6c7", bg = "#131315" }
+active    = { fg = "#9bcbff", bold = true, bg = "#101418" }
+inactive  = { fg = "#c0c7d2", bg = "#101418" }
 sep_inner = { open = "[", close = "]" }
 
 # : ]]]
@@ -47,16 +47,16 @@ sep_inner = { open = "[", close = "]" }
 
 [mode]
 # Mode
-normal_main = { bg = "#c2c6d6", fg = "#2b303c", bold = true }
-normal_alt  = { bg = "#474648", fg = "#c8c6c7" }
+normal_main = { bg = "#9bcbff", fg = "#003256", bold = true }
+normal_alt  = { bg = "#404750", fg = "#c0c7d2" }
 
 # Select mode
-select_main = { bg = "#c4c6d0", fg = "#2e3038", bold = true }
-select_alt  = { bg = "#474648", fg = "#c8c6c7" }
+select_main = { bg = "#aec9e9", fg = "#16324c", bold = true }
+select_alt  = { bg = "#404750", fg = "#c0c7d2" }
 
 # Unset mode
-unset_main = { bg = "#bfc6dc", fg = "#293041", bold = true }
-unset_alt  = { bg = "#474648", fg = "#c8c6c7" }
+unset_main = { bg = "#fdbb42", fg = "#432c00", bold = true }
+unset_alt  = { bg = "#404750", fg = "#c0c7d2" }
 
 # : ]]]
 
@@ -68,16 +68,16 @@ sep_left  = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
 # Permissions
-perm_type  = { fg = "#bfc6dc" }
-perm_write = { fg = "#c2c6d6" }
+perm_type  = { fg = "#fdbb42" }
+perm_write = { fg = "#9bcbff" }
 perm_read  = { fg = "#ffb4ab" }
-perm_exec  = { fg = "#c4c6d0" }
-perm_sep   = { fg = "#929092" }
+perm_exec  = { fg = "#aec9e9" }
+perm_sep   = { fg = "#8a919c" }
 
 # Progress
 progress_label  = { bold = true }
-progress_normal = { fg = "#c2c6d6", bg = "#474648" }
-progress_error  = { fg = "#ffb4ab", bg = "#474648" }
+progress_normal = { fg = "#9bcbff", bg = "#404750" }
+progress_error  = { fg = "#ffb4ab", bg = "#404750" }
 
 # : ]]]
 
@@ -86,12 +86,12 @@ progress_error  = { fg = "#ffb4ab", bg = "#474648" }
 
 [which]
 cols = 3
-mask = { bg = "#474648" }
-cand = { fg = "#c2c6d6" }
-rest = { fg = "#dee2f2" }
-desc = { fg = "#e4e2e3" }
+mask = { bg = "#404750" }
+cand = { fg = "#9bcbff" }
+rest = { fg = "#001528" }
+desc = { fg = "#e0e2e9" }
 separator = " ▶ "
-separator_style = { fg = "#e4e2e3" }
+separator_style = { fg = "#e0e2e9" }
 
 # : ]]]
 
@@ -99,8 +99,8 @@ separator_style = { fg = "#e4e2e3" }
 # : Notify [[[
 
 [notify]
-title_info  = { fg = "#c4c6d0" }
-title_warn  = { fg = "#bfc6dc" }
+title_info  = { fg = "#aec9e9" }
+title_warn  = { fg = "#fdbb42" }
 title_error = { fg = "#ffb4ab" }
 
 # : ]]]
@@ -109,8 +109,8 @@ title_error = { fg = "#ffb4ab" }
 # : Picker [[[
 
 [pick]
-border = { fg = "#929092" }
-active = { fg = "#c2c6d6", bold = true }
+border = { fg = "#8a919c" }
+active = { fg = "#9bcbff", bold = true }
 inactive = {}
 
 # : ]]]
@@ -119,8 +119,8 @@ inactive = {}
 # : Input [[[
 
 [input]
-border = { fg = "#929092" }
-value  = { fg = "#e4e2e3" }
+border = { fg = "#8a919c" }
+value  = { fg = "#e0e2e9" }
 
 # : ]]]
 
@@ -128,7 +128,7 @@ value  = { fg = "#e4e2e3" }
 # : Completion [[[
 
 [cmp]
-border = { fg = "#929092", bg = "#131315" }
+border = { fg = "#8a919c", bg = "#101418" }
 
 # : ]]]
 
@@ -136,9 +136,9 @@ border = { fg = "#929092", bg = "#131315" }
 # : Tasks [[[
 
 [tasks]
-border  = { fg = "#929092" }
+border  = { fg = "#8a919c" }
 title   = {}
-hovered = { fg = "#c2c6d6", underline = true }
+hovered = { fg = "#9bcbff", underline = true }
 
 # : ]]]
 
@@ -146,9 +146,9 @@ hovered = { fg = "#c2c6d6", underline = true }
 # : Help [[[
 
 [help]
-on     = { fg = "#e4e2e3" }
-run    = { fg = "#e4e2e3" }
-footer = { fg = "#2e3038", bg = "#c4c6d0" }
+on     = { fg = "#e0e2e9" }
+run    = { fg = "#e0e2e9" }
+footer = { fg = "#16324c", bg = "#aec9e9" }
 
 # : ]]]
 
@@ -159,24 +159,24 @@ footer = { fg = "#2e3038", bg = "#c4c6d0" }
 
 rules = [
     # Images
-    { mime = "image/*", fg = "#bfc6dc" },
+    { mime = "image/*", fg = "#fdbb42" },
 
     # Media
-    { mime = "{audio,video}/*", fg = "#c4c6d0" },
+    { mime = "{audio,video}/*", fg = "#aec9e9" },
 
     # Archives
     { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ffb4ab" },
 
     # Documents
-    { mime = "application/{pdf,doc,rtf}", fg = "#c2c6d6" },
+    { mime = "application/{pdf,doc,rtf}", fg = "#9bcbff" },
 
     # Special files
     { url = "*", is = "orphan", bg = "#93000a" },
     { url = "*", is = "exec", fg = "#ffb4ab" },
 
     # Fallback
-    { url = "*", fg = "#e4e2e3" },
-    { url = "*/", fg = "#c2c6d6" },
+    { url = "*", fg = "#e0e2e9" },
+    { url = "*/", fg = "#9bcbff" },
 ]
 
 # : ]]]
@@ -185,18 +185,18 @@ rules = [
 # : Iconos personalizados XDG dirs en español + Juegos [[[
 [icon]
 prepend_dirs = [
-    { name = "Escritorio", text = "", fg = "#c2c6d6" },
-    { name = "Descargas", text = "", fg = "#c2c6d6" },
-    { name = "Documentos", text = "", fg = "#c2c6d6" },
-    { name = "Música", text = "", fg = "#c2c6d6" },
-    { name = "Imagenes", text = "", fg = "#c2c6d6" },
-    { name = "Vídeos", text = "", fg = "#c2c6d6" },
-    { name = "Plantillas", text = "", fg = "#c2c6d6" },
-    { name = "Público", text = "", fg = "#c2c6d6" },
-    { name = "Juegos", text = "", fg = "#c2c6d6" },
+    { name = "Escritorio", text = "", fg = "#9bcbff" },
+    { name = "Descargas", text = "", fg = "#9bcbff" },
+    { name = "Documentos", text = "", fg = "#9bcbff" },
+    { name = "Música", text = "", fg = "#9bcbff" },
+    { name = "Imagenes", text = "", fg = "#9bcbff" },
+    { name = "Vídeos", text = "", fg = "#9bcbff" },
+    { name = "Plantillas", text = "", fg = "#9bcbff" },
+    { name = "Público", text = "", fg = "#9bcbff" },
+    { name = "Juegos", text = "", fg = "#9bcbff" },
 ]
 prepend_conds = [
-    { if = "dir & hovered", text = "", fg = "#c2c6d6" },
-    { if = "dir", text = "", fg = "#c2c6d6" },
+    { if = "dir & hovered", text = "", fg = "#9bcbff" },
+    { if = "dir", text = "", fg = "#9bcbff" },
 ]
 # : ]]]

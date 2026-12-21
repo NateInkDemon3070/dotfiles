@@ -3,28 +3,28 @@
 vim.g.colors_name = "matugen"
 
 require('base16-colorscheme').setup({
-  base00 = "#131315",
-  base01 = "#0e0e0f",
-  base02 = "#1b1b1d",
-  base03 = "#474648",
-  base04 = "#c8c6c7",
-  base05 = "#e4e2e3",
-  base06 = "#bebec1",
-  base07 = "#cccccc",
+  base00 = "#101418",
+  base01 = "#0b0e13",
+  base02 = "#181c20",
+  base03 = "#404750",
+  base04 = "#c0c7d2",
+  base05 = "#e0e2e9",
+  base06 = "#babfc4",
+  base07 = "#c8cbd0",
 
-  base08 = "#afb7d3",
-  base09 = "#bfc6dc",
-  base0A = "#c4c6d0",
-  base0B = "#c2c6d6",
-  base0C = "#b4bbca",
-  base0D = "#b8bcc7",
-  base0E = "#babdc4",
-  base0F = "#a8abb9",
+  base08 = "#fdb229",
+  base09 = "#fdbb42",
+  base0A = "#aec9e9",
+  base0B = "#9bcbff",
+  base0C = "#f1d08e",
+  base0D = "#8cc1f3",
+  base0E = "#a9bfd6",
+  base0F = "#86aede",
 })
 
 vim.api.nvim_set_hl(0, 'Visual', {
-  bg = '#424753',
-  fg = '#dee2f2',
+  bg = '#57a5ed',
+  fg = '#001528',
 })
 
 local function set_hl(groups, value)
@@ -34,22 +34,22 @@ local function set_hl(groups, value)
 end
 
 set_hl({ 'String', 'TSString' }, {
-  fg = '#8e9ac1',
+  fg = '#f09c03',
 })
 
 set_hl({ 'TSComment', 'Comment' }, {
-  fg = '#929092',
+  fg = '#8a919c',
   italic = true,
 })
 
 set_hl({ 'TSMethod', 'Method' }, {
-  fg = '#bfc6dc',
+  fg = '#fdbb42',
 })
 
 set_hl({ 'TSFunction', 'Function' }, {
-  fg = '#c4c6d0',
+  fg = '#aec9e9',
 })
 
 set_hl({ 'Keyword', 'TSKeyword', 'TSKeywordFunction', 'TSRepeat' }, {
-  fg = '#c7cad1',
+  fg = '#99d8ff',
 })
