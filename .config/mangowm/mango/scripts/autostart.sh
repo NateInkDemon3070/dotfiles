@@ -112,6 +112,33 @@ if ! pgrep -x "easyeffects" >/dev/null; then
   echo "[$(date)] easyeffects iniciado (service mode)"
 fi
 
+# ── Audio: forzar salida por Easy Effects Sink ──────────────────
+# Espera a que aparezca el sink de Easy Effects, lo pone como predeterminado,
+# mueve streams existentes y sincroniza el volumen del sink de hardware con
+# Easy Effects (ambos se controlan juntos).
+(
+  for _ in $(seq 1 40); do
+    pactl list short sinks 2>/dev/null | awk '{print $2}' | grep -qx 'easyeffects_sink' && break
+    sleep 0.25
+  done
+  if pactl list short sinks 2>/dev/null | awk '{print $2}' | grep -qx 'easyeffects_sink'; then
+    pactl set-default-sink easyeffects_sink >/dev/null 2>&1 || true
+    for id in $(pactl list short sink-inputs 2>/dev/null | awk '{print $1}'); do
+      pactl move-sink-input "$id" easyeffects_sink >/dev/null 2>&1 || true
+    done
+    hw_sink="$(pactl list short sinks 2>/dev/null | awk '$2 != "easyeffects_sink" {print $2; exit}')"
+    if [ -n "$hw_sink" ]; then
+      ee_vol="$(pactl get-sink-volume easyeffects_sink | awk 'NR==1{for(i=1;i<=NF;i++) if($i ~ /%$/){print $i; exit}}')"
+      [ -n "$ee_vol" ] && pactl set-sink-volume "$hw_sink" "$ee_vol" >/dev/null 2>&1 || true
+      ee_mute="$(pactl get-sink-mute easyeffects_sink | awk '{print $2}')"
+      [ "$ee_mute" = "yes" ] && pactl set-sink-mute "$hw_sink" 1 >/dev/null 2>&1 || pactl set-sink-mute "$hw_sink" 0 >/dev/null 2>&1 || true
+    fi
+    echo "[$(date)] audio: default=easyeffects_sink hw=${hw_sink:-none} sincronizado con EE"
+  else
+    echo "[$(date)] audio: easyeffects_sink no apareció"
+  fi
+) & disown
+
 # ── gamma/color de pantalla ─────
 if [ -f "$HOME/.local/state/mangogamma/last" ]; then
   gpreset=$(cat "$HOME/.local/state/mangogamma/last" 2>/dev/null)

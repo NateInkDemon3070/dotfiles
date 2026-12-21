@@ -47,9 +47,8 @@
     },
 
     "custom/audio": {
-        "exec": "pamixer --get-volume-human || echo muted",
-        "interval": 5,
-        "signal": 1,
+        "exec": "/home/jpablo/.config/waybar/scripts/volume.sh",
+        "return-type": "",
         "format": "󰕾 {}",
         "on-click": "/home/jpablo/.config/mango/scripts/launch-float.sh kitty -e ncpamixer"
     },

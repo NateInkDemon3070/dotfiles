@@ -65,11 +65,11 @@
         },
         {
           "label": "󰕾",
-          "command": "swayosd-client --output-volume mute-toggle"
+          "command": "bash /home/jpablo/.config/mango/scripts/volume.sh mute-toggle"
         },
         {
           "label": "󰍬",
-          "command": "swayosd-client --input-volume mute-toggle"
+          "command": "bash /home/jpablo/.config/mango/scripts/volume.sh mic-mute-toggle"
         },
         {
           "label": "󰒔",
