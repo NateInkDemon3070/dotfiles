@@ -9,58 +9,58 @@
 .theme-dark,
 .theme-darker,
 .theme-midnight {
-	--mt-bg: #141311;
-	--mt-bg-2: #1c1c19;
-	--mt-bg-3: #20201d;
-	--mt-bg-4: #2b2a27;
-	--mt-bg-5: #363532;
-	--mt-hover: #3a3936;
-	--mt-active: #363532;
-	--mt-text: #e6e2de;
-	--mt-text-muted: #cac6ba;
-	--mt-text-faint: #939186;
-	--mt-border: #48473e;
-	--mt-accent: #cbc8a9;
-	--mt-on-accent: #32311b;
-	--mt-accent-soft: #949275;
+	--mt-bg: #0f141a;
+	--mt-bg-2: #181c22;
+	--mt-bg-3: #1c2026;
+	--mt-bg-4: #262a31;
+	--mt-bg-5: #31353c;
+	--mt-hover: #353940;
+	--mt-active: #31353c;
+	--mt-text: #dfe2eb;
+	--mt-text-muted: #bfc7d5;
+	--mt-text-faint: #89919e;
+	--mt-border: #404753;
+	--mt-accent: #a0c9ff;
+	--mt-on-accent: #00325a;
+	--mt-accent-soft: #0594fa;
 	--mt-on-accent-soft: #000000;
-	--mt-secondary: #4b493e;
-	--mt-on-secondary: #e8e4d4;
+	--mt-secondary: #26486e;
+	--mt-on-secondary: #cee2ff;
 	--mt-danger: #ffb4ab;
 	--mt-on-danger: #690005;
-	--mt-warning: #d1c1d6;
-	--mt-on-warning: #372d3d;
-	--mt-info: #cac7b8;
-	--mt-on-info: #323126;
-	--mt-positive: #cbc8a9;
-	--mt-on-positive: #32311b;
+	--mt-warning: #ffb786;
+	--mt-on-warning: #502400;
+	--mt-info: #a8c9f5;
+	--mt-on-info: #093256;
+	--mt-positive: #a0c9ff;
+	--mt-on-positive: #00325a;
 }
 
 .theme-light {
-	--mt-bg: #fdf9f4;
-	--mt-bg-2: #f7f3ef;
-	--mt-bg-3: #f1ede9;
-	--mt-bg-4: #ebe7e3;
-	--mt-bg-5: #e6e2de;
-	--mt-hover: #ddd9d5;
-	--mt-active: #ebe7e3;
-	--mt-text: #1c1c19;
-	--mt-text-muted: #48473e;
-	--mt-text-faint: #79776d;
-	--mt-border: #cac6ba;
-	--mt-accent: #5e5d44;
+	--mt-bg: #f8f9ff;
+	--mt-bg-2: #f0f3fc;
+	--mt-bg-3: #ebeef7;
+	--mt-bg-4: #e5e8f1;
+	--mt-bg-5: #dfe2eb;
+	--mt-hover: #d7dae3;
+	--mt-active: #e5e8f1;
+	--mt-text: #181c22;
+	--mt-text-muted: #404753;
+	--mt-text-faint: #707884;
+	--mt-border: #bfc7d5;
+	--mt-accent: #005ea2;
 	--mt-on-accent: #ffffff;
-	--mt-accent-soft: #77765b;
+	--mt-accent-soft: #0077cc;
 	--mt-on-accent-soft: #ffffff;
-	--mt-secondary: #e6e3d3;
-	--mt-on-secondary: #4a483d;
+	--mt-secondary: #b0d1fe;
+	--mt-on-secondary: #193d62;
 	--mt-danger: #ba1a1a;
 	--mt-on-danger: #ffffff;
-	--mt-warning: #635869;
+	--mt-warning: #924700;
 	--mt-on-warning: #ffffff;
-	--mt-info: #605f52;
+	--mt-info: #406087;
 	--mt-on-info: #ffffff;
-	--mt-positive: #5e5d44;
+	--mt-positive: #005ea2;
 	--mt-on-positive: #ffffff;
 }
 
